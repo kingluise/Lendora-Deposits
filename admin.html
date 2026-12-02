@@ -1,11 +1,173 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#172b42"><title>Investment Administration | Lendora</title><link rel="stylesheet" href="css/style.css"></head>
-<body><header class="topbar app-topbar"><a class="brand" href="admin.html"><span class="brand-mark">L</span><span>LENDORA <small>INVESTMENTS ADMIN</small></span></a><div class="top-actions"><span id="admin-email" class="muted"></span><button class="btn btn-outline btn-sm" id="logout">Sign out</button></div></header>
-<div class="app-layout"><aside class="sidebar"><div class="side-label">ADMINISTRATION</div><a class="side-link active" href="#admin-overview">Overview</a><a class="side-link" href="#create-investor">Create investor</a><a class="side-link" href="#pending-payments">Payment approvals</a><a class="side-link" href="#withdrawals">Withdrawals</a><a class="side-link" href="#bank-settings">Bank settings</a><a class="side-link" href="#transactions">Transactions</a></aside>
-<main class="main-content"><div class="page-heading"><div><div class="eyebrow">ADMINISTRATION</div><h1>Investment management</h1><p>Manage investor accounts, payment confirmations and withdrawals.</p></div><button class="btn btn-outline" id="refresh-admin">Refresh data</button></div><div id="admin-message" class="message"></div>
-<section class="stats-grid" id="admin-overview"><article class="stat-card"><span>Total investments</span><strong id="a-total-investments">0</strong></article><article class="stat-card"><span>Active investments</span><strong id="a-active-investments">0</strong></article><article class="stat-card"><span>Total principal</span><strong id="a-total-principal">₦0.00</strong></article><article class="stat-card"><span>Accrued interest</span><strong id="a-accrued-interest">₦0.00</strong></article><article class="stat-card"><span>Pending payments</span><strong id="a-pending-payments">0</strong></article><article class="stat-card"><span>Pending withdrawals</span><strong id="a-pending-withdrawals">0</strong></article></section>
-<section class="card section-card" id="create-investor"><div class="section-heading"><div><h2>Create investor account</h2><p>Use the investor's email as their username. Share the temporary password securely.</p></div></div><form id="create-investor-form" class="inline-form"><label>Investor email<input name="email" type="email" required></label><label>Temporary password<input name="temporaryPassword" type="text" minlength="8" required></label><button class="btn btn-primary">Create account</button></form><div id="created-investor-result" class="message"></div></section>
-<section class="card section-card" id="pending-payments"><div class="section-heading"><div><h2>Pending payment confirmations</h2><p>Confirm receipt in the designated bank account before approving.</p></div></div><div id="pending-payment-list" class="table-wrap">Loading…</div></section>
-<section class="card section-card" id="withdrawals"><div class="section-heading"><div><h2>Pending withdrawals</h2><p>Review withdrawal requests and investor bank details.</p></div></div><div id="pending-withdrawal-list" class="table-wrap">Loading…</div><div class="section-heading sub-section"><div><h3>Approved withdrawals awaiting payout</h3><p>Mark as paid only after the transfer has been completed.</p></div></div><div id="approved-withdrawal-list" class="table-wrap">Loading…</div></section>
-<section class="card section-card" id="bank-settings"><div class="section-heading"><div><h2>Investment bank account</h2><p>These details are displayed to investors before they confirm a transfer.</p></div></div><form id="bank-form" class="form-grid"><label>Bank name<input name="bankName" required></label><label>Account name<input name="accountName" required></label><label>Account number<input name="accountNumber" inputmode="numeric" maxlength="10" required></label><div class="form-actions"><button class="btn btn-primary">Save bank details</button></div></form><div id="bank-message" class="message"></div></section>
-<section class="card section-card" id="transactions"><div class="section-heading"><div><h2>Investment transactions</h2><p>Investment deposits, top-ups and withdrawals.</p></div></div><div id="transaction-list" class="table-wrap">Loading…</div></section>
-</main></div><footer class="footer">© <span data-year></span> Lendora Investments</footer><script src="js/config.js"></script><script src="js/api.js"></script><script src="js/admin.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#172b42">
+    <title>Investment Administration | Lendora</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topbar app-topbar">
+    <a class="brand" href="admin.html">
+        <span class="brand-mark">L</span>
+        <span>LENDORA <small>INVESTMENTS ADMIN</small></span>
+    </a>
+    <div class="top-actions">
+        <span id="admin-email" class="muted"></span>
+        <button class="btn btn-outline btn-sm" id="logout">Sign out</button>
+    </div>
+</header>
+
+<div class="app-layout">
+    <aside class="sidebar">
+        <div class="side-label">ADMINISTRATION</div>
+        <a class="side-link active" href="#admin-overview">Overview</a>
+        <a class="side-link" href="admin-investor-details.html">Investor Management</a>
+        <a class="side-link" href="#create-investor">Create investor</a>
+        <a class="side-link" href="#pending-payments">Payment approvals</a>
+        <a class="side-link" href="#withdrawals">Withdrawals</a>
+        <a class="side-link" href="#bank-settings">Bank settings</a>
+        <a class="side-link" href="#transactions">Transactions</a>
+    </aside>
+
+    <main class="main-content">
+        <div class="page-heading">
+            <div>
+                <div class="eyebrow">ADMINISTRATION</div>
+                <h1>Investment management</h1>
+                <p>Manage investor accounts, payment confirmations and withdrawals.</p>
+            </div>
+            <button class="btn btn-outline" id="refresh-admin">Refresh data</button>
+        </div>
+
+        <div id="admin-message" class="message"></div>
+
+        <section class="stats-grid" id="admin-overview">
+            <article class="stat-card">
+                <span>Total investments</span>
+                <strong id="a-total-investments">0</strong>
+            </article>
+            <article class="stat-card">
+                <span>Active investments</span>
+                <strong id="a-active-investments">0</strong>
+            </article>
+            <article class="stat-card">
+                <span>Total principal</span>
+                <strong id="a-total-principal">₦0.00</strong>
+            </article>
+            <article class="stat-card">
+                <span>Accrued interest</span>
+                <strong id="a-accrued-interest">₦0.00</strong>
+            </article>
+            <article class="stat-card">
+                <span>Pending payments</span>
+                <strong id="a-pending-payments">0</strong>
+            </article>
+            <article class="stat-card">
+                <span>Pending withdrawals</span>
+                <strong id="a-pending-withdrawals">0</strong>
+            </article>
+        </section>
+
+        <section class="card section-card" id="create-investor">
+            <div class="section-heading">
+                <div>
+                    <h2>Create investor account</h2>
+                    <p>Use the investor's email as their username. Share the temporary password securely.</p>
+                </div>
+            </div>
+
+            <form id="create-investor-form" class="inline-form">
+                <label>
+                    Investor email
+                    <input name="email" type="email" required>
+                </label>
+                <label>
+                    Temporary password
+                    <input name="temporaryPassword" type="text" minlength="8" required>
+                </label>
+                <button class="btn btn-primary">Create account</button>
+            </form>
+
+            <div id="created-investor-result" class="message"></div>
+        </section>
+
+        <section class="card section-card" id="pending-payments">
+            <div class="section-heading">
+                <div>
+                    <h2>Pending payment confirmations</h2>
+                    <p>Confirm receipt in the designated bank account before approving.</p>
+                </div>
+            </div>
+            <div id="pending-payment-list" class="table-wrap">Loading…</div>
+        </section>
+
+        <section class="card section-card" id="withdrawals">
+            <div class="section-heading">
+                <div>
+                    <h2>Pending withdrawals</h2>
+                    <p>Review withdrawal requests and investor bank details.</p>
+                </div>
+            </div>
+
+            <div id="pending-withdrawal-list" class="table-wrap">Loading…</div>
+
+            <div class="section-heading sub-section">
+                <div>
+                    <h3>Approved withdrawals awaiting payout</h3>
+                    <p>Mark as paid only after the transfer has been completed.</p>
+                </div>
+            </div>
+
+            <div id="approved-withdrawal-list" class="table-wrap">Loading…</div>
+        </section>
+
+        <section class="card section-card" id="bank-settings">
+            <div class="section-heading">
+                <div>
+                    <h2>Investment bank account</h2>
+                    <p>These details are displayed to investors before they confirm a transfer.</p>
+                </div>
+            </div>
+
+            <form id="bank-form" class="form-grid">
+                <label>
+                    Bank name
+                    <input name="bankName" required>
+                </label>
+                <label>
+                    Account name
+                    <input name="accountName" required>
+                </label>
+                <label>
+                    Account number
+                    <input name="accountNumber" inputmode="numeric" maxlength="10" required>
+                </label>
+                <div class="form-actions">
+                    <button class="btn btn-primary">Save bank details</button>
+                </div>
+            </form>
+
+            <div id="bank-message" class="message"></div>
+        </section>
+
+        <section class="card section-card" id="transactions">
+            <div class="section-heading">
+                <div>
+                    <h2>Investment transactions</h2>
+                    <p>Investment deposits, top-ups and withdrawals.</p>
+                </div>
+            </div>
+            <div id="transaction-list" class="table-wrap">Loading…</div>
+        </section>
+    </main>
+</div>
+
+<footer class="footer">© <span data-year></span> Lendora Investments</footer>
+
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

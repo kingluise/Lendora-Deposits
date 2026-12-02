@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Investor Management | Lendora</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="topbar app-topbar">
+        <div class="brand">LENDORA</div>
+        <div>
+            <span id="admin-email"></span>
+            <button id="logout" class="btn btn-secondary">Logout</button>
+        </div>
+    </header>
+
+    <div class="app-layout">
+        <aside class="sidebar">
+            <a href="admin.html" class="side-link">Dashboard</a>
+            <a href="admin-investor-details.html" class="side-link active">
+                Investor Management
+            </a>
+        </aside>
+
+        <main class="main-content">
+            <div class="page-heading">
+                <div>
+                    <h1>Investor Management</h1>
+                    <p>Manage investor accounts and investment records.</p>
+                </div>
+            </div>
+
+            <div id="page-message" class="message hidden"></div>
+
+            <!-- Investor list -->
+            <section id="investor-list-section" class="card section-card">
+                <div class="section-heading">
+                    <h2>Investors</h2>
+                    <input
+                        type="search"
+                        id="investor-search"
+                        placeholder="Search name, email or phone">
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Investments</th>
+                                <th>Account status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="investors-table-body">
+                            <tr>
+                                <td colspan="6">Loading investors...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Investor details -->
+            <section id="investor-detail-section" class="hidden">
+                <div class="page-heading">
+                    <div>
+                        <button id="back-to-investors" class="btn btn-secondary">
+                            Back to investors
+                        </button>
+                        <h2 id="detail-investor-name">Investor details</h2>
+                    </div>
+                </div>
+
+                <section class="card section-card">
+                    <div class="section-heading">
+                        <h3>Account information</h3>
+                        <div>
+                            <a id="reset-password-link"
+                               class="btn btn-secondary"
+                               href="#">
+                                Reset password
+                            </a>
+                            <button id="edit-investor-button" class="btn btn-primary">
+                                Edit details
+                            </button>
+                            <button id="deactivate-investor-button"
+                                    class="btn btn-danger">
+                                Deactivate account
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="form-grid">
+                        <div><label>Investor ID</label><strong id="investor-id"></strong></div>
+                        <div><label>Email</label><strong id="investor-email"></strong></div>
+                        <div><label>Created</label><strong id="created-date"></strong></div>
+                        <div><label>Account status</label><strong id="account-status"></strong></div>
+                        <div><label>Must change password</label><strong id="password-status"></strong></div>
+                        <div><label>Profile completed</label><strong id="profile-status"></strong></div>
+                    </div>
+                </section>
+
+                <!-- Edit form -->
+                <section id="edit-investor-section" class="card section-card hidden">
+                    <div class="section-heading">
+                        <h3>Edit investor information</h3>
+                    </div>
+
+                    <form id="edit-investor-form">
+                        <div class="form-grid">
+                            <div>
+                                <label for="edit-email">Email</label>
+                                <input id="edit-email" type="email" required>
+                            </div>
+                            <div>
+                                <label for="edit-full-name">Full name</label>
+                                <input id="edit-full-name" required>
+                            </div>
+                            <div>
+                                <label for="edit-phone">Phone number</label>
+                                <input id="edit-phone" required>
+                            </div>
+                            <div>
+                                <label for="edit-address">Residential address</label>
+                                <input id="edit-address" required>
+                            </div>
+                            <div>
+                                <label for="edit-bank-name">Bank name</label>
+                                <input id="edit-bank-name" required>
+                            </div>
+                            <div>
+                                <label for="edit-account-name">Bank account name</label>
+                                <input id="edit-account-name" required>
+                            </div>
+                            <div>
+                                <label for="edit-next-of-kin">Next of kin</label>
+                                <input id="edit-next-of-kin" required>
+                            </div>
+                            <div>
+                                <label for="edit-relationship">Relationship</label>
+                                <input id="edit-relationship" required>
+                            </div>
+                            <div>
+                                <label for="edit-next-of-kin-phone">Next of kin phone</label>
+                                <input id="edit-next-of-kin-phone" required>
+                            </div>
+                        </div>
+
+                        <p class="muted">
+                            BVN and bank account number remain protected and are not
+                            editable on this form.
+                        </p>
+
+                        <button type="submit" class="btn btn-primary">Save changes</button>
+                        <button type="button" id="cancel-edit" class="btn btn-secondary">
+                            Cancel
+                        </button>
+                    </form>
+                </section>
+
+                <section class="card section-card">
+                    <div class="section-heading">
+                        <h3>Personal and bank details</h3>
+                    </div>
+                    <div id="profile-details" class="form-grid"></div>
+                </section>
+
+                <section class="card section-card">
+                    <div class="section-heading">
+                        <h3>Investment records</h3>
+                    </div>
+                    <div id="investment-records"></div>
+                </section>
+            </section>
+
+            <footer class="footer">Lendora Investment Management</footer>
+        </main>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/admin-investor-details.js"></script>
+</body>
+</html>
